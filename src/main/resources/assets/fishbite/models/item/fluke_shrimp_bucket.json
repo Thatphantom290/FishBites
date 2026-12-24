@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fishbite:item/fluke_shrimp_bucket"
+  }
+}

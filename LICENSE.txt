@@ -1,0 +1,15 @@
+Modified MIT License
+
+NOT ALLOWED:
+
+- AI Ports
+- Bedrock Ports
+- Version Backports
+- Stealing Assets
+- Claiming the Mod As Yours
+
+AllOWED:
+
+- Personal Modifications For your Modpack
+- Personal Texture Packs
+- Public Texture Packs (Still Allowed to Turn On Monetization!)

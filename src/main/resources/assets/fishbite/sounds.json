@@ -1,0 +1,21 @@
+{
+  "fluke_shrimp_idle": {
+    "sounds": [
+      "fishbite:mob/fuke_shrimp/idle2",
+      "fishbite:mob/fuke_shrimp/idle1"
+    ],
+    "subtitle": "subtitles.fishbite.fluke_shrimp_idle"
+  },
+  "fluke_shrimp_hurt": {
+    "sounds": [
+      "fishbite:mob/fluke_shrimp/hurt"
+    ],
+    "subtitle": "subtitles.fishbite.fluke_shrimp_hurt"
+  },
+  "fluke_shrimp_death": {
+    "sounds": [
+      "fishbite:mob/fluke_shrimp/death"
+    ],
+    "subtitle": "subtitles.fishbite.fluke_shrimp_death"
+  }
+}

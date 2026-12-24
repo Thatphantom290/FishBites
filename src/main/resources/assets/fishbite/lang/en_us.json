@@ -1,0 +1,12 @@
+{
+
+  "item.fishbite.flute_shrimp_bucket": "Bucket of Fluke Shrimp",
+  "item.fishbite.raw_flute_shrimp": "Fluke Shrimp",
+
+  "entity.fishbite.fluke_shrimp": "Fluke Shrimp",
+
+  "subtitles.fishbite.fluke_shrimp_idle": "Fluke Shrimp Warbles",
+  "subtitles.fishbite.fluke_shrimp_hurt": "Fluke Shrimp Hurt",
+  "subtitles.fishbite.fluke_shrimp_death": "Fluke Shrimp Dies"
+
+}
