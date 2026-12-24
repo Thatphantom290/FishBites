@@ -1,8 +1,8 @@
 {
   "fluke_shrimp_idle": {
     "sounds": [
-      "fishbite:mob/fuke_shrimp/idle2",
-      "fishbite:mob/fuke_shrimp/idle1"
+      "fishbite:mob/fluke_shrimp/idle2",
+      "fishbite:mob/fluke_shrimp/idle1"
     ],
     "subtitle": "subtitles.fishbite.fluke_shrimp_idle"
   },

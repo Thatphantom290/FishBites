@@ -3,17 +3,17 @@ modLoader="javafml" #mandatory
 
 loaderVersion="${loader_version_range}" #mandatory
 
-license="${mod_license}"
+license="MIT-Modified"
 
 [[mods]] #mandatory
 
-modId="${mod_id}" #mandatory
+modId="fishbite" #mandatory
 
-version="${mod_version}" #mandatory
+version="1.0.0" #mandatory
 
-logoFile = "${mod_id}.png"
+logoFile = "fishbite.png"
 
-displayName="${mod_name}" #mandatory
+displayName="Fish Bite" #mandatory
 
 authors="Barnacle Guy"
 
@@ -27,21 +27,21 @@ Fish Bites! Fictional Fish and Aquatic Animal Themed Mod
 #[[accessTransformers]]
 #file="META-INF/accesstransformer.cfg"
 
-[[dependencies."${mod_id}"]] #optional
+[[dependencies.fishbites]] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
     versionRange="[${neo_version},)" #mandatory
     ordering="NONE"
     side="BOTH"
 
-[[dependencies."${mod_id}"]]
+[[dependencies.fishbites]]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies."${mod_id}"]]
+[[dependencies.fishbites]]
     modId = "sinew"
     type = "required"
     versionRange = "${sinew_version_range}"

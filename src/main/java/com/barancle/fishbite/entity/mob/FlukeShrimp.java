@@ -1,9 +1,10 @@
 package com.barancle.fishbite.entity.mob;
 
-import com.barancle.fishbite.entity.ai.goal.FollowSchoolLeaderGoal;
 import com.barancle.fishbite.entity.base.BucketableSchoolingWaterAnimal;
+import com.barancle.fishbite.entity.goal.FollowSchoolLeaderGoal;
 import com.barancle.fishbite.registry.FBItems;
 import com.barancle.fishbite.registry.FBSoundEvents;
+import com.platypushasnohat.sinew.entity.ai.navigation.SmoothWaterNavigation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -13,9 +14,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,43 +23,48 @@ import org.jetbrains.annotations.Nullable;
 
 public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
 
-    public FlukeShrimp(EntityType<? extends FlukeShrimp> entityType, Level level) {
+    private final boolean isSchool = true;
+
+    public FlukeShrimp(EntityType<? extends BucketableSchoolingWaterAnimal> entityType, Level level) {
         super(entityType, level);
-        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.05F, 0.1F, true);
+        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.1F, true);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 7.0D)
-                .add(Attributes.WATER_MOVEMENT_EFFICIENCY,19.0D);
+    public void aiStep() {
+        if (!this.isInWater() && this.onGround() && this.verticalCollision) {
+            this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.4F, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
+            this.setOnGround(false);
+            this.hasImpulse = true;
+            this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
+        }
+
+        super.aiStep();
     }
 
-    protected void registerGoals() {
-        this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 1.0D, 1) {
-            @Override
-            public boolean canUse() {
-                return super.canUse() && isInWater();
-            }
-        });
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(4, new FollowSchoolLeaderGoal(this));
-        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
+    protected PathNavigation createNavigation(Level p_27480_) {
+        return new SmoothWaterNavigation(this, p_27480_);
     }
 
-    @Override
-    public ItemStack getBucketStack() {
-        return new ItemStack(FBItems.FLUKE_SHRIMP_BUCKET.get());
+
+    public int getMaxSpawnClusterSize() {
+        return 2;
     }
 
-    @Override
-    public SoundEvent getPickupSound() {
-        return SoundEvents.BUCKET_FILL_FISH;
+    public boolean isMaxGroupSizeReached(int p_30035_) {
+        return !this.isSchool;
     }
 
-    @Override
-    protected @Nullable SoundEvent getDeathSound() {
+    public int getMaxSchoolSize() {
+        return 3;
+    }
+
+    protected SoundEvent getDeathSound() {
         return FBSoundEvents.FLUKE_SHRIMP_DEATH.get();
+    }
+
+    protected SoundEvent getHurtSound(DamageSource p_28281_) {
+        return FBSoundEvents.FLUKE_SHRIMP_HURT.get();
     }
 
     @Override
@@ -67,8 +72,35 @@ public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
         return FBSoundEvents.FLUKE_SHRIMP_IDLE.get();
     }
 
+    protected SoundEvent getFlopSound() {
+        return SoundEvents.COD_FLOP;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 6.0D);
+    }
+
+    protected void registerGoals() {
+        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(4, new FollowSchoolLeaderGoal(this));
+        this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 0.8D, 1) {
+            @Override
+            public boolean canUse() {
+                return super.canUse() && isInWater();
+            }
+        });
+        this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.8D, 15) {
+            @Override
+            public boolean canUse() {
+                return !this.mob.isInWater() && super.canUse();
+            }
+        });
+    }
+
     @Override
-    protected @Nullable SoundEvent getHurtSound(DamageSource damageSource) {
-        return FBSoundEvents.FLUKE_SHRIMP_HURT.get();
+    public ItemStack getBucketItemStack() {
+        return new ItemStack(FBItems.FLUKE_SHRIMP_BUCKET.get());
     }
 }

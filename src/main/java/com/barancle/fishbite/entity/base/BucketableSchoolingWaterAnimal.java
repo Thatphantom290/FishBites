@@ -1,7 +1,6 @@
 package com.barancle.fishbite.entity.base;
 
-
-import com.barancle.fishbite.entity.ai.goal.FollowSchoolLeaderGoal;
+import com.barancle.fishbite.entity.goal.FollowSchoolLeaderGoal;
 import com.barancle.fishbite.entity.util.IVariant;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;

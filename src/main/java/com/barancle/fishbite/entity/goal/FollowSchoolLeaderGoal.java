@@ -1,4 +1,4 @@
-package com.barancle.fishbite.entity.ai.goal;
+package com.barancle.fishbite.entity.goal;
 
 
 import com.barancle.fishbite.entity.base.BucketableSchoolingWaterAnimal;
