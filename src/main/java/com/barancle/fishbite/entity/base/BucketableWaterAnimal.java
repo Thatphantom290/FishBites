@@ -67,16 +67,6 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
         return new SmoothWaterNavigation(this, level, false);
     }
 
-    public float getDepthPathfindingFavor(BlockPos pos, LevelReader level) {
-        int y = pos.getY() + Math.abs(level.getMinBuildHeight());
-        return 1.0F / (float) (y == 0 ? 1 : y);
-    }
-
-    public float getSurfacePathfindingFavor(BlockPos pos, LevelReader level) {
-        int y = Math.abs(level.getMaxBuildHeight()) - pos.getY();
-        return 1.0F / (float) (y == 0 ? 1 : y);
-    }
-
     @Override
     public boolean requiresCustomPersistence() {
         return super.requiresCustomPersistence() || this.fromBucket();
