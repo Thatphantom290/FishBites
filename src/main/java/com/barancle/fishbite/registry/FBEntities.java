@@ -11,6 +11,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class FBEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, FishBite.MOD_ID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FlukeShrimp>> FLUKE_SHRIMP = ENTITIES.register("fluke_shrimp", () -> EntityType.Builder.of(FlukeShrimp::new, MobCategory.WATER_AMBIENT).sized(0.6f, 0.4f).build("fluke_shrimp"));
+    public static final DeferredHolder<EntityType<?>, EntityType<FlukeShrimp>> FLUKE_SHRIMP = ENTITIES.register("fluke_shrimp", () -> EntityType.Builder.of(FlukeShrimp::new, MobCategory.WATER_CREATURE).sized(0.6f, 0.4f).build("fluke_shrimp"));
 
 }

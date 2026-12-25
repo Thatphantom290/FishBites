@@ -1,9 +1,9 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "minecraft:jungle",
+  "biomes": "#minecraft:is_jungle",
   "spawners": {
     "type": "fishbite:fluke_shrimp",
-    "weight": 1,
+    "weight": 13,
     "minCount": 1,
     "maxCount": 3
   }
