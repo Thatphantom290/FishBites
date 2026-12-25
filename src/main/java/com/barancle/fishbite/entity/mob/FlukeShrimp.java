@@ -4,6 +4,7 @@ import com.barancle.fishbite.entity.base.BucketableSchoolingWaterAnimal;
 import com.barancle.fishbite.entity.goal.FollowSchoolLeaderGoal;
 import com.barancle.fishbite.registry.FBItems;
 import com.barancle.fishbite.registry.FBSoundEvents;
+import com.platypushasnohat.sinew.entity.ai.goal.AquaticPanicGoal;
 import com.platypushasnohat.sinew.entity.ai.navigation.SmoothWaterNavigation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -36,21 +37,6 @@ public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
 
-    public static boolean canSpawn(EntityType<FlukeShrimp> p_223364_0_, LevelAccessor p_223364_1_, MobSpawnType reason, BlockPos p_223364_3_, RandomSource random) {
-        return WaterAnimal.checkSurfaceWaterAnimalSpawnRules(p_223364_0_, p_223364_1_, reason, p_223364_3_, random);
-    }
-
-    public void aiStep() {
-        if (!this.isInWater() && this.onGround() && this.verticalCollision) {
-            this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.4F, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
-            this.setOnGround(false);
-            this.hasImpulse = true;
-            this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
-        }
-
-        super.aiStep();
-    }
-
     protected PathNavigation createNavigation(Level p_27480_) {
         return new SmoothWaterNavigation(this, p_27480_);
     }
@@ -65,7 +51,7 @@ public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
     }
 
     public int getMaxSchoolSize() {
-        return 3;
+        return 4;
     }
 
     protected SoundEvent getDeathSound() {
@@ -90,9 +76,11 @@ public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
     }
 
     protected void registerGoals() {
+
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(1, new AquaticPanicGoal(this,1.0D));
         this.goalSelector.addGoal(4, new FollowSchoolLeaderGoal(this));
         this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 0.8D, 1) {
             @Override

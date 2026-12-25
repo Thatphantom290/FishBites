@@ -3,8 +3,8 @@
   "biomes": "#minecraft:is_jungle",
   "spawners": {
     "type": "fishbite:fluke_shrimp",
-    "weight": 8,
-    "minCount": 2,
-    "maxCount": 4
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 3
   }
 }

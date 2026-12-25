@@ -13,10 +13,14 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.animal.WaterAnimal;
@@ -24,9 +28,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
 
 public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucketable {
 
@@ -50,7 +58,7 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
     public final SmoothAnimationState swimIdleAnimationState = new SmoothAnimationState();
     public final SmoothAnimationState flopAnimationState = new SmoothAnimationState();
 
-    public BucketableWaterAnimal(EntityType<? extends WaterAnimal> entityType, Level level) {
+    protected BucketableWaterAnimal(EntityType<? extends WaterAnimal> entityType, Level level) {
         super(entityType, level);
     }
 
@@ -258,10 +266,43 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
     }
 
     @Override
+    @Nullable
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.TROPICAL_FISH_DEATH;
+    }
+
+    @Override
+    @Nullable
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.TROPICAL_FISH_HURT;
+    }
+
+    @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
     }
 
     protected SoundEvent getFlopSound() {
         return SoundEvents.TROPICAL_FISH_FLOP;
+    }
+
+    public static boolean canSpawn(EntityType<? extends BucketableWaterAnimal> entityType, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        return WaterAnimal.checkSurfaceWaterAnimalSpawnRules(entityType, level, spawnType, pos, random);
+    }
+
+    public static <T extends BucketableWaterAnimal> SpawnPlacements.SpawnPredicate<T> createSeaLevelRangeRule(
+            int minOffsetFromSeaLevel,
+            int maxOffsetFromSeaLevel) {
+
+        return (EntityType<T> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) -> {
+            int seaLevel = level.getSeaLevel();
+            int minY = seaLevel + minOffsetFromSeaLevel;
+            int maxY = seaLevel + maxOffsetFromSeaLevel;
+
+            if (pos.getY() < minY || pos.getY() > maxY) {
+                return false;
+            }
+
+            return WaterAnimal.checkSurfaceWaterAnimalSpawnRules(type, level, spawnType, pos, random);
+        };
     }
 }
