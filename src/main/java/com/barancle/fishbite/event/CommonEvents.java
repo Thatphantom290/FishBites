@@ -20,6 +20,6 @@ public class CommonEvents {
 
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent e) {
-        e.register(FBEntities.FLUKE_SHRIMP.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BucketableWaterAnimal.createSeaLevelRangeRule(-3, 0), RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        e.register(FBEntities.FLUKE_SHRIMP.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BucketableWaterAnimal.createSeaLevelRangeRule(-2, 0), RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }
