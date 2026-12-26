@@ -1,6 +1,6 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "#fishbites:fluke_shrimp_spawns",
+  "biomes": "#fishbite:fluke_shrimp_spawns",
   "spawners": {
     "type": "fishbite:fluke_shrimp",
     "weight": 2,

@@ -74,11 +74,6 @@ public abstract class FBFishModel<E extends Entity> extends HierarchicalModel<E>
         KeyframeAnimations.animate(this, definition, state.getAccumulatedTime(), factor, ANIMATION_VECTOR_CACHE);
     }
 
-    protected void applyPitchAndRoll(BucketableWaterAnimal entity, ModelPart modelPart, float partialTicks) {
-        modelPart.xRot += entity.getSwimPitch(partialTicks) * Mth.DEG_TO_RAD;
-        modelPart.zRot += -entity.getSwimRoll(partialTicks) * Mth.DEG_TO_RAD;
-    }
-
     protected void rotatePart(ModelPart part, float xRot, float yRot, float zRot) {
         part.xRot += xRot;
         part.yRot += yRot;

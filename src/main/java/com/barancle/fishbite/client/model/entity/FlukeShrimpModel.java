@@ -6,6 +6,7 @@ import com.barancle.fishbite.entity.mob.FlukeShrimp;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.util.Mth;
 
 public class FlukeShrimpModel extends FBFishModel<FlukeShrimp> {
 
@@ -14,7 +15,7 @@ public class FlukeShrimpModel extends FBFishModel<FlukeShrimp> {
         this.animateWalkSmooth(entity.swimAnimationState, FlukeShrimpAnimations.Swim, limbSwing, limbSwingAmount, partialTicks);
         this.animateIdleSmooth(entity.swimIdleAnimationState, FlukeShrimpAnimations.Idle, ageInTicks, partialTicks, limbSwingAmount);
         this.animateSmooth(entity.flopAnimationState, FlukeShrimpAnimations.Idle, ageInTicks, partialTicks);
-        this.applyPitchAndRoll(entity, this.SwimControl, partialTicks);
+
     }
 
     @Override

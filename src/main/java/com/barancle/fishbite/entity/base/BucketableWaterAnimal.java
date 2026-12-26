@@ -40,20 +40,6 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
 
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(BucketableWaterAnimal.class, EntityDataSerializers.BOOLEAN);
 
-    protected static final double PITCH_MIN = 0.01D;
-    protected static final double PITCH_MAX = 0.05D;
-    protected static final float PITCH_LERP = 0.2F;
-    protected static final float DEFAULT_PITCH_CLAMP = 85.0F;
-
-    protected static final float ROLL_DECAY = 0.9F;
-    protected static final float DEFAULT_ROLL_CLAMP = 20.0F;
-
-    public float prevSwimRoll;
-    public float swimRoll;
-
-    public float prevSwimPitch;
-    public float swimPitch;
-
     public final SmoothAnimationState swimAnimationState = new SmoothAnimationState();
     public final SmoothAnimationState swimIdleAnimationState = new SmoothAnimationState();
     public final SmoothAnimationState flopAnimationState = new SmoothAnimationState();
@@ -127,18 +113,12 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
         return SoundEvents.BUCKET_FILL_FISH;
     }
 
-    public void setTooltipWaterState() {
-        this.wasTouchingWater = true;
-    }
-
     @Override
     public void tick() {
         super.tick();
 
         if (this.level().isClientSide) {
             this.setupAnimationStates();
-            this.updateSwimRoll();
-            this.updateSwimPitch();
         }
 
         this.tickFlopping();
@@ -162,47 +142,6 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
         return 10.0F;
     }
 
-    protected void updateSwimRoll() {
-        this.prevSwimRoll = this.swimRoll;
-        if (this.isInWater()) {
-            float turn = Mth.degreesDifference(this.getYRot(), this.yRotO);
-            if (Math.abs(turn) > 1.0F) {
-                if (Math.abs(this.swimRoll) < this.getRollClamp()) {
-                    this.swimRoll -= Math.signum(turn);
-                }
-            } else if (this.swimRoll != 0.0F) {
-                float sign = Math.signum(this.swimRoll);
-                this.swimRoll -= sign * ROLL_DECAY;
-                if (this.swimRoll * sign < 0.0F) {
-                    this.swimRoll = 0.0F;
-                }
-            }
-        } else {
-            this.swimRoll = 0.0F;
-        }
-    }
-
-    protected void updateSwimPitch() {
-        this.prevSwimPitch = this.swimPitch;
-        float target = 0.0F;
-        if (this.isInWater()) {
-            double dx = this.getX() - this.xo;
-            double dy = this.getY() - this.yo;
-            double dz = this.getZ() - this.zo;
-            double horizontal = Math.sqrt(dx * dx + dz * dz);
-            double speed = Math.sqrt(horizontal * horizontal + dy * dy);
-            float speedFactor = (float) Mth.clamp((speed - PITCH_MIN) / (PITCH_MAX - PITCH_MIN), 0.0D, 1.0D);
-            if (speedFactor > 0.0F) {
-                float angle = (float) (-(Mth.atan2(dy, horizontal) * (180.0D / Math.PI)));
-                target = Mth.clamp(angle, -this.getPitchClamp(), this.getPitchClamp()) * speedFactor;
-            }
-        }
-        this.swimPitch += (target - this.swimPitch) * PITCH_LERP;
-        if (this instanceof BodyChainMob bodyChainMob) {
-            bodyChainMob.getBodyChain().tick(this.yBodyRot, this.swimPitch, target);
-        }
-    }
-
     public float getDepthPathfindingFavor(BlockPos pos, LevelReader level) {
         int y = pos.getY() + Math.abs(level.getMinBuildHeight());
         return 1.0F / (float) (y == 0 ? 1 : y);
@@ -211,22 +150,6 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
     public float getSurfacePathfindingFavor(BlockPos pos, LevelReader level) {
         int y = Math.abs(level.getMaxBuildHeight()) - pos.getY();
         return 1.0F / (float) (y == 0 ? 1 : y);
-    }
-
-    public float getSwimRoll(float partialTicks) {
-        return Mth.lerp(partialTicks, this.prevSwimRoll, this.swimRoll);
-    }
-
-    public float getSwimPitch(float partialTicks) {
-        return Mth.lerp(partialTicks, this.prevSwimPitch, this.swimPitch);
-    }
-
-    protected float getPitchClamp() {
-        return DEFAULT_PITCH_CLAMP;
-    }
-
-    protected float getRollClamp() {
-        return DEFAULT_ROLL_CLAMP;
     }
 
     public float flopChance() {
@@ -244,24 +167,6 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
                 this.setYRot(this.getRandom().nextFloat() * 360.0F);
             }
             this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
-        }
-    }
-
-    @Override
-    public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
-            this.fishTravel(travelVector);
-        } else {
-            super.travel(travelVector);
-        }
-    }
-
-    public void fishTravel(Vec3 travelVector) {
-        this.moveRelative(this.getSpeed(), travelVector);
-        this.move(MoverType.SELF, this.getDeltaMovement());
-        this.setDeltaMovement(this.getDeltaMovement().scale(0.9D));
-        if (this.horizontalCollision && this.isEyeInFluid(FluidTags.WATER) && this.isPathFinding()) {
-            this.setDeltaMovement(this.getDeltaMovement().add(0.0D, 0.01D, 0.0D));
         }
     }
 

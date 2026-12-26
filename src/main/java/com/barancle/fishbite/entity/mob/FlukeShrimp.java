@@ -9,11 +9,13 @@ import com.platypushasnohat.sinew.entity.ai.navigation.SmoothWaterNavigation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
@@ -25,9 +27,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
+    private float currentRoll;
+    private float prevRoll;
 
     private final boolean isSchool = true;
 
@@ -52,6 +57,32 @@ public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
 
     public int getMaxSchoolSize() {
         return 4;
+    }
+
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (this.isEffectiveAi() && this.isInWater()) {
+            this.moveRelative(this.getSpeed(), travelVector);
+            this.move(MoverType.SELF, this.getDeltaMovement());
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.9D));
+        } else {
+            super.travel(travelVector);
+        }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.level().isClientSide) {
+            this.prevRoll = this.currentRoll;
+            float yawDiff = Mth.wrapDegrees(this.yBodyRot - this.yBodyRotO);
+            float targetRoll = Mth.clamp(yawDiff * 2.5F, -35.0F, 35.0F);
+            this.currentRoll = Mth.lerp(0.2F, this.currentRoll, targetRoll);
+        }
+    }
+
+    public float getRoll(float partialTick) {
+        return Mth.lerp(partialTick, this.prevRoll, this.currentRoll);
     }
 
     protected SoundEvent getDeathSound() {
