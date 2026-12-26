@@ -203,6 +203,16 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
         }
     }
 
+    public float getDepthPathfindingFavor(BlockPos pos, LevelReader level) {
+        int y = pos.getY() + Math.abs(level.getMinBuildHeight());
+        return 1.0F / (float) (y == 0 ? 1 : y);
+    }
+
+    public float getSurfacePathfindingFavor(BlockPos pos, LevelReader level) {
+        int y = Math.abs(level.getMaxBuildHeight()) - pos.getY();
+        return 1.0F / (float) (y == 0 ? 1 : y);
+    }
+
     public float getSwimRoll(float partialTicks) {
         return Mth.lerp(partialTicks, this.prevSwimRoll, this.swimRoll);
     }
@@ -277,22 +287,5 @@ public abstract class BucketableWaterAnimal extends WaterAnimal implements Bucke
 
     public static boolean canSpawn(EntityType<? extends BucketableWaterAnimal> entityType, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         return WaterAnimal.checkSurfaceWaterAnimalSpawnRules(entityType, level, spawnType, pos, random);
-    }
-
-    public static <T extends BucketableWaterAnimal> SpawnPlacements.SpawnPredicate<T> createSeaLevelRangeRule(
-            int minOffsetFromSeaLevel,
-            int maxOffsetFromSeaLevel) {
-
-        return (EntityType<T> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) -> {
-            int seaLevel = level.getSeaLevel();
-            int minY = seaLevel + minOffsetFromSeaLevel;
-            int maxY = seaLevel + maxOffsetFromSeaLevel;
-
-            if (pos.getY() < minY || pos.getY() > maxY) {
-                return false;
-            }
-
-            return WaterAnimal.checkSurfaceWaterAnimalSpawnRules(type, level, spawnType, pos, random);
-        };
     }
 }

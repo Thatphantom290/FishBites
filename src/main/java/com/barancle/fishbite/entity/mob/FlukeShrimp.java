@@ -82,7 +82,7 @@ public class FlukeShrimp extends BucketableSchoolingWaterAnimal {
         this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
         this.goalSelector.addGoal(1, new AquaticPanicGoal(this,1.0D));
         this.goalSelector.addGoal(4, new FollowSchoolLeaderGoal(this));
-        this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 0.8D, 1) {
+        this.goalSelector.addGoal(1, new RandomSwimmingGoal(this, 0.8D, 1) {
             @Override
             public boolean canUse() {
                 return super.canUse() && isInWater();
