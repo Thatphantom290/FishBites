@@ -1,6 +1,5 @@
 package com.barancle.fishbite.entity.goal;
 
-
 import com.barancle.fishbite.entity.base.BucketableSchoolingWaterAnimal;
 import com.mojang.datafixers.DataFixUtils;
 import net.minecraft.world.entity.ai.goal.Goal;

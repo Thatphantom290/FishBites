@@ -4,8 +4,10 @@
   "item.fishbite.fluke_shrimp_bucket": "Bucket of Fluke Shrimp",
   "item.fishbite.raw_fluke_shrimp": "Fluke Shrimp",
   "item.fishbite.fluke_shrimp_spawn_egg": "Fluke Shrimp Spawn Egg",
+  "item.fishbite.coastal_phas_spawn_egg": "Coastal Phas Spawn Egg",
 
   "entity.fishbite.fluke_shrimp": "Fluke Shrimp",
+  "entity.fishbite.coastal_phas": "Coastal Phas",
 
   "subtitles.fishbite.fluke_shrimp_idle": "Fluke Shrimp Warbles",
   "subtitles.fishbite.fluke_shrimp_hurt": "Fluke Shrimp Hurt",

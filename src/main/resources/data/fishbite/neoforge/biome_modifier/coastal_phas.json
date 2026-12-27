@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#fishbite:coastal_phas_spawns",
+  "spawners": {
+    "type": "fishbite:coastal_phas",
+    "weight": 7,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

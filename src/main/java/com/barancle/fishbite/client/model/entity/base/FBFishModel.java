@@ -1,6 +1,5 @@
 package com.barancle.fishbite.client.model.entity.base;
 
-import com.barancle.fishbite.entity.base.BucketableWaterAnimal;
 import com.platypushasnohat.sinew.client.animation.SmoothAnimationState;
 import com.platypushasnohat.sinew.entity.utils.BodyChainMob;
 import net.minecraft.client.animation.AnimationDefinition;

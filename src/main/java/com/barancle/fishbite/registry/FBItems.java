@@ -13,6 +13,7 @@ public class FBItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FishBite.MOD_ID);
 
     public static final DeferredItem<SpawnEggItem> FLUKE_SHRIMP_SPAWN_EGG = ITEMS.register("fluke_shrimp_spawn_egg", () -> new SpawnEggItem(FBEntities.FLUKE_SHRIMP.get(), 0x637f34, 0xc7b254, new Item.Properties()));
+        public static final DeferredItem<SpawnEggItem> COASTAL_PHAS_SPAWN_EGG = ITEMS.register("coastal_phas_spawn_egg", () -> new SpawnEggItem(FBEntities.COASTAL_PHAS.get(), 0xb57b39, 0xac2a12, new Item.Properties()));
 
     public static final DeferredItem<Item> RAW_FLUKE_SHRIMP = ITEMS.register("raw_fluke_shrimp", () -> new Item(new Item.Properties().food(FBFoodProperties.RAW_FLUKE_SHRIMP)));
 

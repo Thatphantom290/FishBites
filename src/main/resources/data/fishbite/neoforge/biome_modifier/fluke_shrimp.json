@@ -3,7 +3,7 @@
   "biomes": "#fishbite:fluke_shrimp_spawns",
   "spawners": {
     "type": "fishbite:fluke_shrimp",
-    "weight": 2,
+    "weight": 4,
     "minCount": 2,
     "maxCount": 4
   }

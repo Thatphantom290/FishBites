@@ -22,6 +22,8 @@ public class FBCreativeTabs {
                         output.accept(FBItems.RAW_FLUKE_SHRIMP);
 
                         output.accept(FBItems.FLUKE_SHRIMP_BUCKET);
+
+                        output.accept(FBItems.COASTAL_PHAS_SPAWN_EGG);
                     })
                     .build());
 }
