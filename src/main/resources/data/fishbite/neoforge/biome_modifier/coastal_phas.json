@@ -3,7 +3,7 @@
   "biomes": "#fishbite:coastal_phas_spawns",
   "spawners": {
     "type": "fishbite:coastal_phas",
-    "weight": 7,
+    "weight": 4,
     "minCount": 2,
     "maxCount": 4
   }

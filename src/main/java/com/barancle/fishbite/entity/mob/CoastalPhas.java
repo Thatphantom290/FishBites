@@ -1,7 +1,7 @@
 package com.barancle.fishbite.entity.mob;
 
 import com.barancle.fishbite.registry.FBEntities;
-import com.barancle.fishbite.registry.FBItems;
+import com.barancle.fishbite.registry.FBItemTags;
 import com.platypushasnohat.sinew.client.animation.SmoothAnimationState;
 import com.platypushasnohat.sinew.entity.ai.navigation.SmoothGroundNavigation;
 import com.platypushasnohat.sinew.entity.base.AnimatedTamableAnimal;
@@ -21,15 +21,11 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Set;
 
 public class CoastalPhas extends AnimatedTamableAnimal {
 
@@ -61,7 +57,7 @@ public class CoastalPhas extends AnimatedTamableAnimal {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 6.0D)
                 .add(Attributes.FOLLOW_RANGE, 16.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.28F);
+                .add(Attributes.MOVEMENT_SPEED, 0.30F);
     }
 
     protected void registerGoals() {
@@ -69,11 +65,12 @@ public class CoastalPhas extends AnimatedTamableAnimal {
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new BreedGoal(this, 0.8D));
-        this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.7D));
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.6D));
-        this.goalSelector.addGoal(1, new PanicGoal(this,0.8D));
-        this.goalSelector.addGoal(4, new FollowParentGoal(this, 0.7D));
+        this.goalSelector.addGoal(2, new BreedGoal(this, 0.9D));
+        this.goalSelector.addGoal(2, new TemptGoal(this, 1.0D, this::isFood, false));
+        this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(1, new PanicGoal(this,1.0D));
+        this.goalSelector.addGoal(4, new FollowParentGoal(this, 0.8D));
     }
 
     protected PathNavigation createNavigation(Level p_27480_) {
@@ -88,16 +85,9 @@ public class CoastalPhas extends AnimatedTamableAnimal {
         this.walkAnimationState.animateWhen(!this.isSprinting(), this.tickCount);
     }
 
-    private static final Set<Item> FISHY_FOODS = Set.of(
-            Items.SALMON,
-            Items.COD,
-            Items.TROPICAL_FISH,
-            FBItems.RAW_FLUKE_SHRIMP.get()
-    );
-
     @Override
     public boolean isFood(ItemStack itemStack) {
-            return FISHY_FOODS.contains(itemStack.getItem());
+            return itemStack.is(FBItemTags.FISHIES);
     }
 
     @Override
